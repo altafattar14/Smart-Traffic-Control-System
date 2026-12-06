@@ -1,51 +1,28 @@
 # Smart Traffic Control System
 
-An adaptive density-based traffic management system built using Arduino Mega 2560.
+Adaptive density-based traffic signal control using an Arduino Mega 2560.
 
-## Developer
-**Altaf Attar | Swagrobo**
+## Included files
+- `Smart_Traffic_Control_System_Corrected.ino` — Arduino sketch
+- `Smart_Traffic_Control_System_Corrected_Code_Explanation.pdf` — code explanation
 
-## Hardware Components
+## Hardware
 - Arduino Mega 2560
-- 8 IR sensors (2 per road)
+- 8 IR sensors (near and far sensors for each of 4 roads)
 - 12 traffic LEDs
 - 4 TM1637 displays
 - Active buzzer
 
-## Pin Configuration
+## Pin mapping
+- Near IR: 22, 24, 26, 28
+- Far IR: 23, 25, 27, 29
+- Red LEDs: 30, 33, 36, 39
+- Yellow LEDs: 31, 34, 37, 40
+- Green LEDs: 32, 35, 38, 41
+- TM1637 displays in the sketch: (44,45), (42,43), (46,47), (48,49)
+- Buzzer: 50
 
-| Component | Pins |
-|---|---|
-| Near IR sensors | 22, 24, 26, 28 |
-| Far IR sensors | 23, 25, 27, 29 |
-| Red LEDs | 30, 33, 36, 39 |
-| Yellow LEDs | 31, 34, 37, 40 |
-| Green LEDs | 32, 35, 38, 41 |
-| TM1637 displays | 44-45, 42-43, 46-47, 48-49 |
-| Buzzer | 50 |
+## Setup
+Install the `TM1637Display` library in Arduino IDE. Open the `.ino` file, select **Arduino Mega or Mega 2560**, choose the correct port, and upload.
 
-## Main Features
-- Adaptive density-based signal control
-- Vehicle occupancy monitoring
-- Queue duration calculation
-- Vehicle arrival counting
-- Automatic green-time allocation
-- Fair road selection
-- Early green termination
-- Red-light detection buzzer
-
-## Density Calculation
-- Occupancy: 40%
-- Queue duration: 30%
-- Vehicle arrivals: 30%
-
-## Signal Timing
-- Green: 5–30 seconds
-- Yellow: 3 seconds
-- All-red safety interval: 500 milliseconds
-
-## Buzzer
-The buzzer activates only when the near IR sensor detects a vehicle while its road signal is RED.
-
-## Software
-Arduino IDE with TM1637Display library.
+The sketch assumes active-LOW IR modules (LOW means detection). Verify the pin mapping against your actual wiring before powering the circuit. Test on a low-voltage model, not live road infrastructure.
